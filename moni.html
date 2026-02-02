@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moni, Important Question 💘</title>
+
+<style>
+/* BACKGROUND SLIDESHOW */
+#bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("photo1.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #000;
+  z-index: -2;
+  transition: opacity 1.5s ease-in-out;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: -1;
+}
+
+/* PAGE */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* GLASS CARD */
+.card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  width: 90%;
+  max-width: 520px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+h1 {
+  color: #b30059;
+  font-size: 2.3em;
+}
+
+p {
+  font-size: 1.3em;
+  color: #4d0026;
+  min-height: 70px;
+}
+
+/* BUTTONS */
+button {
+  font-size: 1.2em;
+  padding: 14px 32px;
+  border-radius: 40px;
+  border: none;
+  margin: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff3366;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.15);
+}
+
+#no {
+  background: #e0e0e0;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.popup-content {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.popup-content h2 {
+  font-size: 2.3em;
+  color: #ff0066;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div id="bg"></div>
+<div id="overlay"></div>
+
+<!-- CARD -->
+<div class="card">
+  <h1>Hey Moni 👀💖</h1>
+  <p id="text"></p>
+
+  <button id="yes" onclick="yesClicked()">YES 🥰</button>
+  <button id="no" onclick="noClicked()">NO 🙄</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h2>🎉 I KNEW IT 🎉</h2>
+    <p>
+      I knew you’d say YES 💖<br><br>
+      You make my world softer, brighter, and better.<br><br>
+      I love you ❤️
+    </p>
+  </div>
+</div>
+
+<!-- MUSIC (starts on YES) -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* TYPING EFFECT */
+const question = "Will you be my Valentine? 💘";
+let charIndex = 0;
+const textEl = document.getElementById("text");
+
+function typeText() {
+  if (charIndex < question.length) {
+    textEl.innerText += question.charAt(charIndex);
+    charIndex++;
+    setTimeout(typeText, 80);
+  }
+}
+typeText();
+
+/* NO BUTTON */
+let noCount = 0;
+const messages = [
+  "Try again 😏",
+  "Think again 🤔",
+  "Really??? 😳",
+  "That hurt 💔",
+  "Imagine us together 🥺",
+  "This NO button is tired 😬",
+  "Please 😭",
+  "I’m rejecting this rejection 😌",
+  "NO under maintenance 🚧",
+  "Just press YES already ❤️"
+];
+
+function noClicked() {
+  if (noCount < messages.length) {
+    textEl.innerText = messages[noCount];
+  } else {
+    textEl.innerText = "NO button has retired 🫡";
+    document.getElementById("no").style.display = "none";
+  }
+  noCount++;
+}
+
+/* BACKGROUND SLIDESHOW */
+const bg = document.getElementById("bg");
+const photos = [
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg",
+  "photo4.jpg",
+  "photo5.jpg",
+  "photo6.jpg"
+];
+
+let bgIndex = 0;
+
+setInterval(() => {
+  bg.style.opacity = 0;
+  setTimeout(() => {
+    bgIndex = (bgIndex + 1) % photos.length;
+    bg.style.backgroundImage = `url(${photos[bgIndex]})`;
+    bg.style.opacity = 1;
+  }, 800);
+}, 5000);
+
+/* YES */
+function yesClicked() {
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("music").play();
+  launchConfetti();
+}
+
+/* CONFETTI */
+function launchConfetti() {
+  for (let i = 0; i < 150; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+</script>
+
+</body>
+</html>
